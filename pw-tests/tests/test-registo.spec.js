@@ -155,8 +155,11 @@ async function expectExistingAccountNotice(page) {
 
 /** @param {import('@playwright/test').Page} page */
 async function expectActivationRequest(page) {
-  await expect(page.getByRole('heading', { name: S.activationHeading })).toBeVisible();
-  await expect(page.getByText(S.activationInstructions)).toBeVisible();
+  const notice = page.getByRole('alert')
+    .filter({ hasText: S.registrationNotice });
+
+  await expect(notice).toBeVisible();
+  await expect(notice).toContainText(/ativar a sua conta/i);
 }
 
 test.describe.configure({ mode: 'serial' });
