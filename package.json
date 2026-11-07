@@ -1,7 +1,11 @@
 {
   "scripts": {
+    "test": "npm run test:registo && npm run test:login && npm run test:carrinho && npm run test:favoritos && npm run test:pesquisa",
+    "test:registo": "playwright test --config=pw-tests/playwright.config.js pw-tests/tests/test-registo.spec.js",
+    "test:login": "playwright test --config=pw-tests/playwright.config.js pw-tests/tests/test-login.spec.js",
     "test:carrinho": "playwright test --config=pw-tests/playwright.config.js pw-tests/tests/test-carrinho.spec.js",
-    "test:favoritos": "playwright test --config=pw-tests/playwright.config.js pw-tests/tests/test-favoritos.spec.js"
+    "test:favoritos": "playwright test --config=pw-tests/playwright.config.js pw-tests/tests/test-favoritos.spec.js",
+    "test:pesquisa": "playwright test --config=pw-tests/playwright.config.js pw-tests/tests/test-pesquisa.spec.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.64.1",

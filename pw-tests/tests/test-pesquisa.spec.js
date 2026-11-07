@@ -1,42 +1,26 @@
 const { test, expect } = require("@playwright/test");
 
-/**
- * Testes de Pesquisa - Wook (https://www.wook.pt/)
- * Casos: PES-TC01 a PES-TC06
- *
- * Execução:
- *   npx playwright test TestsPesquisa.spec.js --headed
- *   npx playwright show-report
- */
-
 const HOME = "https://www.wook.pt/";
 
 const S = {
   cookies: /aceitar|accept/i,
-  // Texto da região "status" (leitores de ecrã) que aparece quando o
-  // autocomplete corre. Confirmado nos snapshots das falhas.
   sugestoesExecutadas: /Encontrados \d+ artigos sugeridos/i,
   semSugestoes: /Encontrados 0 artigos sugeridos e 0 autores/i,
-  // ASSUNÇÃO: URL da página de resultados. Confirmar com codegen.
   urlResultados: /\/pesquisa/i,
-  // ASSUNÇÃO: mensagem de "sem resultados" na página de resultados.
   semResultados:
     /sem resultados|não foram encontrados|nenhum resultado|0 resultados|não encontr/i,
 };
 
-// ---- Localizadores por papel (role), em vez de CSS genérico ----
 const caixa = (page) =>
   page.getByRole("searchbox", { name: "Pesquisar artigo / autor" });
 const lupa = (page) =>
   page.getByRole("button", { name: "pesquisar", exact: true });
 const estado = (page) =>
   page.getByRole("dialog", { name: "Pesquisa" }).getByRole("status");
-// Só links de produto da página de resultados (a homepage também tem
-// muitos links /livro/, por isso nunca usar este localizador antes de
-// confirmar o URL de resultados).
+
 const resultados = (page) => page.locator('main a[href*="/livro/"]');
 
-// ---- Passos reutilizáveis ----
+// Reutilizáveis
 async function abrirHomepage(page) {
   await page.goto(HOME);
 
@@ -55,9 +39,6 @@ async function abrirHomepage(page) {
   await expect(caixa(page)).toBeVisible();
 }
 
-// Passos 2 e 3. pressSequentially envia eventos de teclado reais; o
-// fill() não envia, e o autocomplete da Wook não arrancava (botão da
-// lupa ficava "disabled").
 async function escrever(page, termo) {
   const campo = caixa(page);
   await campo.click();
@@ -66,10 +47,9 @@ async function escrever(page, termo) {
   await expect(campo).toHaveValue(termo);
 }
 
-// Passo 4 (via lupa) + chegada à página de resultados.
 async function pesquisarComLupa(page, termo) {
   await escrever(page, termo);
-  await expect(estado(page)).toContainText(S.sugestoesExecutadas); // lupa fica ativa
+  await expect(estado(page)).toContainText(S.sugestoesExecutadas);
   await lupa(page).click();
   await expect(page).toHaveURL(S.urlResultados);
 }
@@ -85,24 +65,19 @@ test.describe("Pesquisa - Wook", () => {
 
     await expect(resultados(page).first()).toBeVisible();
 
-    // «Os Maias» nas primeiras posições
     const primeiros = await resultados(page).evaluateAll((els) =>
       els.slice(0, 5).map((e) => (e.textContent ?? "").toLowerCase()),
     );
     expect(primeiros.some((t) => t.includes("os maias"))).toBeTruthy();
 
-    // Cartão do 1.º resultado. O localizador de `has` é relativo ao <li>:
-    // um seletor "main a..." aqui nunca encontraria nada dentro do <li>.
     const cartao = page
       .locator("main li")
       .filter({ has: page.locator('a[href*="/livro/"]') })
       .first();
-    await expect(cartao).toContainText(/\d+[,.]\d{2}\s*€/); // preço
-    // ASSUNÇÃO: a capa é um <img>. Os snapshots só mostram o ícone das
-    // estrelas; se falhar, confirmar o elemento com "Pick locator".
+    await expect(cartao).toContainText(/\d+[,.]\d{2}\s*€/);
+
     await expect(cartao.locator("img").first()).toBeVisible();
 
-    // Abrir a ficha do primeiro resultado
     await resultados(page).first().click();
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
       /maias/i,
@@ -123,10 +98,8 @@ test.describe("Pesquisa - Wook", () => {
     await expect(estado(page)).toContainText(S.sugestoesExecutadas);
     await lupa(page).click();
 
-    // A Wook pode abrir diretamente a ficha do livro.
     await expect(page).toHaveURL(/\/livro\//i);
 
-    // Confirma que o livro apresentado corresponde ao ISBN pesquisado.
     await expect(
       page.getByRole("heading", { level: 1, name: "Os Maias" }),
     ).toBeVisible();
@@ -140,14 +113,11 @@ test.describe("Pesquisa - Wook", () => {
   test("PES-TC04 - Pesquisa sem resultados", async ({ page }) => {
     await escrever(page, "xkqzwvj123");
 
-    // Sinal confirmado no overlay: a região status indica 0 sugestões
-    // (não existe texto "sem resultados" visível no overlay).
     await expect(estado(page)).toContainText(S.semSugestoes);
     await expect(
       page.getByRole("heading", { name: "ARTIGOS SUGERIDOS" }),
     ).toHaveCount(0);
 
-    // CA4 fala em mensagem de «sem resultados»: validar na página de resultados.
     await lupa(page).click();
     await expect(page).toHaveURL(S.urlResultados);
     await expect(page.locator("main")).toContainText(S.semResultados);
@@ -170,8 +140,6 @@ test.describe("Pesquisa - Wook", () => {
       await caixa(page).press("Enter");
 
       if (d.executa) {
-        // O Enter navega para a página de resultados (o overlay desaparece),
-        // por isso valida-se o título da página e não o overlay.
         await expect(page).toHaveURL(S.urlResultados);
         await expect(
           page.getByRole("heading", {
@@ -180,9 +148,6 @@ test.describe("Pesquisa - Wook", () => {
           }),
         ).toBeVisible();
       } else {
-        // O contentor #search nunca é "visible" para o Playwright, por isso
-        // não se valida o diálogo: valida-se o conteúdo.
-        // (#3 e #4 funcionam como controlo positivo destes seletores.)
         await expect(estado(page)).not.toContainText(/Encontrados/i);
         await expect(
           page.getByRole("heading", { name: "ARTIGOS SUGERIDOS" }),
@@ -210,7 +175,6 @@ test.describe("Pesquisa - Wook", () => {
       );
     }
 
-    // Evita "passar" por comparar três listas vazias
     expect(listas[0].length).toBeGreaterThan(0);
     expect(listas[1]).toEqual(listas[0]);
     expect(listas[2]).toEqual(listas[0]);

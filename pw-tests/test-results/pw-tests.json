@@ -1,14 +1,14 @@
 {
   "config": {
     "argv": [
-      "/usr/bin/node-22",
-      "/home/Omachine/Documents/UnitTests/TestesWook/node_modules/.bin/playwright",
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\Programacao\\TestesWook\\node_modules\\@playwright\\test\\cli.js",
       "test",
       "--config=pw-tests/playwright.config.js",
-      "pw-tests/tests/test-favoritos.spec.js"
+      "pw-tests/tests/test-pesquisa.spec.js"
     ],
-    "configFile": "/home/Omachine/Documents/UnitTests/TestesWook/pw-tests/playwright.config.js",
-    "rootDir": "/home/Omachine/Documents/UnitTests/TestesWook/pw-tests/tests",
+    "configFile": "D:\\Programacao\\TestesWook\\pw-tests\\playwright.config.js",
+    "rootDir": "D:/Programacao/TestesWook/pw-tests/tests",
     "failOnFlakyTests": false,
     "forbidOnly": false,
     "fullyParallel": false,
@@ -24,7 +24,7 @@
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "/home/Omachine/Documents/UnitTests/TestesWook/test-results",
+        "outputDir": "D:/Programacao/TestesWook/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -32,7 +32,7 @@
         },
         "id": "",
         "name": "",
-        "testDir": "/home/Omachine/Documents/UnitTests/TestesWook/pw-tests/tests",
+        "testDir": "D:/Programacao/TestesWook/pw-tests/tests",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -44,15 +44,15 @@
       {
         "grep": {},
         "grepInvert": null,
-        "outputDir": "/home/Omachine/Documents/UnitTests/TestesWook/test-results",
+        "outputDir": "D:\\Programacao\\TestesWook\\test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
           "actualWorkers": 1
         },
         "name": "",
-        "testDir": "/home/Omachine/Documents/UnitTests/TestesWook/pw-tests/tests",
-        "snapshotDir": "/home/Omachine/Documents/UnitTests/TestesWook/pw-tests/tests",
+        "testDir": "D:\\Programacao\\TestesWook\\pw-tests\\tests",
+        "snapshotDir": "D:\\Programacao\\TestesWook\\pw-tests\\tests",
         "testIgnore": [],
         "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
         "timeout": 30000,
@@ -107,25 +107,25 @@
   },
   "suites": [
     {
-      "title": "test-favoritos.spec.js",
-      "file": "test-favoritos.spec.js",
+      "title": "test-pesquisa.spec.js",
+      "file": "test-pesquisa.spec.js",
       "column": 0,
       "line": 0,
       "specs": [],
       "suites": [
         {
-          "title": "Favoritos - Wook",
-          "file": "test-favoritos.spec.js",
-          "line": 7,
+          "title": "Pesquisa - Wook",
+          "file": "test-pesquisa.spec.js",
+          "line": 57,
           "column": 6,
           "specs": [
             {
-              "title": "FAV-TC01 - Adicionar favorito com sessão",
+              "title": "PES-TC01 - Pesquisa por título existente",
               "ok": true,
               "tags": [],
               "tests": [
                 {
-                  "timeout": 60000,
+                  "timeout": 30000,
                   "annotations": [],
                   "expectedStatus": "passed",
                   "projectId": "",
@@ -135,12 +135,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 24664,
+                      "duration": 4616,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-01T20:45:01.255Z",
+                      "startTime": "2026-11-07T10:42:38.622Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -148,18 +148,18 @@
                   "status": "expected"
                 }
               ],
-              "id": "47825c17554b84530762-abd764c15e9256e02f9a",
-              "file": "test-favoritos.spec.js",
-              "line": 10,
+              "id": "3df3f70453305102b54d-3a46de1c07a852ed4e8e",
+              "file": "test-pesquisa.spec.js",
+              "line": 63,
               "column": 3
             },
             {
-              "title": "FAV-TC02 - Adicionar favorito sem sessão",
+              "title": "PES-TC02 - Pesquisa por autor",
               "ok": true,
               "tags": [],
               "tests": [
                 {
-                  "timeout": 60000,
+                  "timeout": 30000,
                   "annotations": [],
                   "expectedStatus": "passed",
                   "projectId": "",
@@ -169,12 +169,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 4434,
+                      "duration": 4354,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-01T20:45:26.568Z",
+                      "startTime": "2026-11-07T10:42:43.512Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -182,18 +182,18 @@
                   "status": "expected"
                 }
               ],
-              "id": "47825c17554b84530762-229ef1b8492151348b63",
-              "file": "test-favoritos.spec.js",
-              "line": 23,
+              "id": "3df3f70453305102b54d-50bb47dd385979c323eb",
+              "file": "test-pesquisa.spec.js",
+              "line": 88,
               "column": 3
             },
             {
-              "title": "FAV-TC03 - Remover favorito e deixar lista vazia",
+              "title": "PES-TC03 - Pesquisa por ISBN",
               "ok": true,
               "tags": [],
               "tests": [
                 {
-                  "timeout": 60000,
+                  "timeout": 30000,
                   "annotations": [],
                   "expectedStatus": "passed",
                   "projectId": "",
@@ -203,12 +203,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 35534,
+                      "duration": 4308,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-01T20:45:31.068Z",
+                      "startTime": "2026-11-07T10:42:47.890Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -216,9 +216,213 @@
                   "status": "expected"
                 }
               ],
-              "id": "47825c17554b84530762-7c124c5a41a74b20c98e",
-              "file": "test-favoritos.spec.js",
-              "line": 33,
+              "id": "3df3f70453305102b54d-c2fe091cb74a517b6b61",
+              "file": "test-pesquisa.spec.js",
+              "line": 96,
+              "column": 3
+            },
+            {
+              "title": "PES-TC04 - Pesquisa sem resultados",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3741,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-07T10:42:52.218Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3df3f70453305102b54d-185e6e2b321055969655",
+              "file": "test-pesquisa.spec.js",
+              "line": 113,
+              "column": 3
+            },
+            {
+              "title": "PES-TC05 #1 - \"\" (0 car.) -> não inicia pesquisa",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1643,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-07T10:42:55.978Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3df3f70453305102b54d-98707f42a23de638a4eb",
+              "file": "test-pesquisa.spec.js",
+              "line": 136,
+              "column": 5
+            },
+            {
+              "title": "PES-TC05 #2 - \"ab\" (2 car.) -> não inicia pesquisa",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1707,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-07T10:42:57.651Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3df3f70453305102b54d-c6d24d42729c78cb376a",
+              "file": "test-pesquisa.spec.js",
+              "line": 136,
+              "column": 5
+            },
+            {
+              "title": "PES-TC05 #3 - \"abc\" (3 car.) -> pesquisa executada",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2575,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-07T10:42:59.375Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3df3f70453305102b54d-faeb13108572bb13b780",
+              "file": "test-pesquisa.spec.js",
+              "line": 136,
+              "column": 5
+            },
+            {
+              "title": "PES-TC05 #4 - \"abcd\" (4 car.) -> pesquisa executada",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2727,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-07T10:43:01.973Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3df3f70453305102b54d-e158aaf82f116853619d",
+              "file": "test-pesquisa.spec.js",
+              "line": 136,
+              "column": 5
+            },
+            {
+              "title": "PES-TC06 - Pesquisa insensível a maiúsculas e acentos",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12772,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-07T10:43:04.718Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3df3f70453305102b54d-b1ee2f2664eb0c9d9885",
+              "file": "test-pesquisa.spec.js",
+              "line": 161,
               "column": 3
             }
           ]
@@ -228,9 +432,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-01T20:44:59.994Z",
-    "duration": 67142.103,
-    "expected": 3,
+    "startTime": "2026-11-07T10:42:38.043Z",
+    "duration": 39803.446,
+    "expected": 9,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0
